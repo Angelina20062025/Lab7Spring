@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Форма абитуриента</title>
+</head>
+<body>
+<h2 th:text="${enrollee.id == null ? 'Новый абитуриент' : 'Редактирование абитуриента'}"></h2>
+
+<form th:action="@{/client/enrollees/save}" th:object="${enrollee}" method="post">
+    <input type="hidden" th:field="*{id}"/>
+
+    <p>Фамилия: <input type="text" th:field="*{lastName}" required/></p>
+    <p>Имя: <input type="text" th:field="*{firstName}" required/></p>
+    <p>Отчество: <input type="text" th:field="*{middleName}"/></p>
+    <p>Пол: <input type="text" th:field="*{gender}" required/></p>
+    <p>Национальность: <input type="text" th:field="*{nationality}" required/></p>
+    <p>Дата рождения: <input type="date" th:field="*{birthDate}" required/></p>
+    <p>Проходной балл: <input type="number" th:field="*{passingScore}" required/></p>
+
+    <h4>Адрес</h4>
+    <p>Индекс: <input type="text" th:field="*{zipCode}" required/></p>
+    <p>Страна: <input type="text" th:field="*{country}" required/></p>
+    <p>Город: <input type="text" th:field="*{city}" required/></p>
+    <p>Улица: <input type="text" th:field="*{street}" required/></p>
+    <p>Дом: <input type="text" th:field="*{house}" required/></p>
+    <p>Квартира: <input type="text" th:field="*{apartment}"/></p>
+
+    <button type="submit">Сохранить</button>
+    <a th:href="@{/client/enrollees}">Отмена</a>
+</form>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Абитуриенты</title>
+</head>
+<body>
+<h2>Список абитуриентов</h2>
+
+<form th:action="@{/client/enrollees}" method="get">
+    <select name="searchType">
+        <option value="lastName" th:selected="${searchType == 'lastName'}">По фамилии</option>
+        <option value="city" th:selected="${searchType == 'city'}">По городу</option>
+        <option value="score" th:selected="${searchType == 'score'}">Балл не ниже</option>
+    </select>
+    <input type="text" name="keyword" th:value="${keyword}" placeholder="Введите...">
+    <button type="submit">Найти</button>
+    <a th:href="@{/client/enrollees}">Сбросить</a>
+</form>
+
+<br>
+<a th:href="@{/client/enrollees/create}">+ Добавить абитуриента</a>
+<br><br>
+
+<table border="1" cellpadding="5">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>ФИО</th>
+        <th>Пол</th>
+        <th>Дата рождения</th>
+        <th>Балл</th>
+        <th>Город</th>
+        <th>Действия</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="e : ${enrollees}">
+        <td th:text="${e.id}"></td>
+        <td th:text="${e.lastName + ' ' + e.firstName + ' ' + (e.middleName != null ? e.middleName : '')}"></td>
+        <td th:text="${e.gender}"></td>
+        <td th:text="${e.birthDate}"></td>
+        <td th:text="${e.passingScore}"></td>
+        <td th:text="${e.city}"></td>
+        <td>
+            <a th:href="@{/client/enrollees/{id}(id=${e.id})}">Подробнее</a> |
+            <a th:href="@{/client/enrollees/update/{id}(id=${e.id})}">Изменить</a> |
+            <a th:href="@{/client/enrollees/delete/{id}(id=${e.id})}"
+               onclick="return confirm('Удалить запись?')">Удалить</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

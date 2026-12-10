@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Карточка абитуриента</title>
+</head>
+<body>
+<h2>Информация об абитуриенте</h2>
+<p><b>ID:</b> <span th:text="${enrollee.id}"></span></p>
+<p><b>ФИО:</b> <span th:text="${enrollee.lastName + ' ' + enrollee.firstName + ' ' + enrollee.middleName}"></span></p>
+<p><b>Пол:</b> <span th:text="${enrollee.gender}"></span></p>
+<p><b>Национальность:</b> <span th:text="${enrollee.nationality}"></span></p>
+<p><b>Дата рождения:</b> <span th:text="${enrollee.birthDate}"></span></p>
+<p><b>Проходной балл:</b> <span th:text="${enrollee.passingScore}"></span></p>
+<p><b>Адрес:</b> <span th:text="${enrollee.zipCode + ', ' + enrollee.country + ', г. ' + enrollee.city + ', ул. ' + enrollee.street + ', д. ' + enrollee.house + (enrollee.apartment != null ? ', кв. ' + enrollee.apartment : '')}"></span></p>
+
+<a th:href="@{/client/enrollees}">Назад к списку</a>
+</body>
+</html>
