@@ -5,7 +5,7 @@
 
 ## Архитектура проекта
 - **Стек:** Java 17+, Spring Boot 3, Spring Web, Spring JDBC, Thymeleaf, Jackson, `java.net.http.HttpClient`, Spring `RestClient`, Maven.
-- **СУБД:** Реляционная БД (подключена к серверному приложению через `JdbcTemplate`, клиентское приложение получает данные по HTTP).
+- **СУБД:** H2
 - **Основные слои:**
     - **Серверное приложение (порт 8080):**
         - `EnrolleeRestController` – REST-контроллер (`/api/enrollees`), реализующий CRUD-эндпоинты и поиск по параметрам (`GET`, `POST`, `PUT`, `DELETE`) в формате JSON.
